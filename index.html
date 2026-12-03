@@ -1029,8 +1029,6 @@ MOI MÊME
       return list.map(m => {
         const fc = m.keep ? "" : " fill";   // "fill" = le média remplit tout l'espace (sans bords noirs)
         if(m.kind === "dj") return `<div class="slide dj-slide" data-dj="1"></div>`;
-        if(m.kind === "image") return `<div class="slide${fc}${m.bg === "white" ? " light" : ""}"><img alt="" src="${m.src}"${m.pos ? ` style="object-position:${m.pos}"` : ""}></div>`;
-        if(m.kind !== "video") return "";
         if(m.kind === "iframe") return `<div class="slide cables-slide"><iframe
         src="${m.src}"
         title="Patch cables.gl"
@@ -1038,6 +1036,9 @@ MOI MÊME
         allow="autoplay; camera; microphone; fullscreen"
         tabindex="0"></iframe></div>`;
 
+        if(m.kind === "image") return `<div class="slide${fc}${m.bg === "white" ? " light" : ""}"><img alt="" src="${m.src}"${m.pos ? ` style="object-position:${m.pos}"` : ""}></div>`;
+        if(m.kind !== "video") return "";
+        
         const s = String(m.src || "");
 
         const vimeo = toVimeoEmbed(s);
