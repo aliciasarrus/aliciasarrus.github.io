@@ -1031,6 +1031,12 @@ MOI MÊME
         if(m.kind === "dj") return `<div class="slide dj-slide" data-dj="1"></div>`;
         if(m.kind === "image") return `<div class="slide${fc}${m.bg === "white" ? " light" : ""}"><img alt="" src="${m.src}"${m.pos ? ` style="object-position:${m.pos}"` : ""}></div>`;
         if(m.kind !== "video") return "";
+        if(m.kind === "iframe") return `<div class="slide cables-slide"><iframe
+        src="${m.src}"
+        title="Patch cables.gl"
+        style="width:100%;height:100%;border:0;"
+        allow="autoplay; camera; microphone; fullscreen"
+        tabindex="0"></iframe></div>`;
 
         const s = String(m.src || "");
 
